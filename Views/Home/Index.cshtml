@@ -1,0 +1,296 @@
+﻿@{
+    ViewData["Title"] = "IPL 2026 Live Score";
+    Layout = "_Layout";
+}
+
+<style>
+    .ipl-dashboard {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #2a2a4a;
+        padding-bottom: 0;
+    }
+
+    .tab-btn {
+        background: transparent;
+        border: none;
+        color: #888;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 10px 20px;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+        transition: all 0.2s;
+        letter-spacing: 0.5px;
+    }
+
+        .tab-btn:hover {
+            color: #fff;
+        }
+
+        .tab-btn.active {
+            color: #ffd700;
+            border-bottom: 3px solid #ffd700;
+        }
+
+    .tab-content {
+        display: none;
+    }
+
+        .tab-content.active {
+            display: block;
+        }
+
+    .live-card {
+        background: linear-gradient(135deg, #1a1a2e, #16213e);
+        border-radius: 12px;
+        padding: 20px;
+        color: white;
+        border-left: 4px solid #e24b4a;
+        margin-bottom: 12px;
+    }
+
+    .live-badge {
+        background: #e24b4a;
+        color: white;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 99px;
+        display: inline-block;
+        margin-bottom: 12px;
+        letter-spacing: 1px;
+    }
+
+    .match-title {
+        font-size: 13px;
+        color: #aaa;
+        margin-bottom: 16px;
+    }
+
+    .teams-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .team-block {
+        flex: 1;
+    }
+
+        .team-block.right {
+            text-align: right;
+        }
+
+    .team-name {
+        font-size: 20px;
+        font-weight: 700;
+        color: white;
+    }
+
+    .team-score {
+        font-size: 28px;
+        font-weight: 700;
+        color: #ffd700;
+        margin-top: 4px;
+    }
+
+    .team-overs {
+        font-size: 12px;
+        color: #aaa;
+        margin-top: 2px;
+    }
+
+    .vs-text {
+        font-size: 13px;
+        color: #555;
+        padding: 0 12px;
+    }
+
+    .match-status {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid #2a2a4a;
+        font-size: 13px;
+        color: #aaa;
+    }
+
+    .crr-badge {
+        background: #0c447c;
+        color: #85b7eb;
+        font-size: 12px;
+        padding: 3px 10px;
+        border-radius: 99px;
+        float: right;
+    }
+
+    .result-card {
+        background: #16213e;
+        border: 1px solid #2a2a4a;
+        border-radius: 12px;
+        padding: 16px 20px;
+        margin-bottom: 10px;
+    }
+
+    .result-teams {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+    .result-team {
+        font-size: 15px;
+        font-weight: 600;
+        color: #eee;
+    }
+
+    .result-score {
+        font-size: 16px;
+        font-weight: 700;
+        color: #ffd700;
+        margin-top: 2px;
+    }
+
+    .result-status {
+        font-size: 13px;
+        color: #aaa;
+        padding-top: 8px;
+        border-top: 1px solid #2a2a4a;
+        margin-top: 8px;
+    }
+
+    .result-venue {
+        font-size: 12px;
+        color: #555;
+        margin-top: 4px;
+    }
+
+    .upcoming-card {
+        background: #16213e;
+        border: 1px solid #2a2a4a;
+        border-radius: 12px;
+        padding: 16px 20px;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .upcoming-teams {
+        font-size: 15px;
+        font-weight: 600;
+        color: #eee;
+    }
+
+    .upcoming-meta {
+        font-size: 12px;
+        color: #555;
+        margin-top: 4px;
+    }
+
+    .upcoming-time {
+        font-size: 13px;
+        font-weight: 600;
+        color: #ffd700;
+        text-align: right;
+        min-width: 120px;
+    }
+
+    .no-data {
+        color: #555;
+        font-size: 14px;
+        padding: 20px 0;
+        text-align: center;
+    }
+
+    .live-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: #e24b4a;
+        border-radius: 50%;
+        margin-right: 6px;
+        animation: pulse 1.5s infinite;
+    }
+    @@keyframes pulse {
+        0%,100%
+
+    {
+        opacity: 1
+    }
+
+    50% {
+        opacity: 0.3
+    }
+
+    }
+
+    @@media (max-width: 576px) {
+        .tab-btn
+
+    {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    .team-name {
+        font-size: 16px;
+    }
+
+    .team-score {
+        font-size: 22px;
+    }
+
+    .upcoming-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .upcoming-time {
+        text-align: left;
+    }
+
+    }
+</style>
+
+<div class="ipl-dashboard">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h2 style="margin:0; font-size:22px; color:#eee;">IPL 2026</h2>
+        <span id="connectionStatus" style="font-size:12px; color:#aaa;">Connecting...</span>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('live')">
+            <span class="live-dot"></span>Live Now
+        </button>
+        <button class="tab-btn" onclick="switchTab('results')">Recent Results</button>
+        <button class="tab-btn" onclick="switchTab('upcoming')">Upcoming</button>
+    </div>
+
+    <div id="tab-live" class="tab-content active">
+        <p class="no-data">Loading...</p>
+    </div>
+
+    <div id="tab-results" class="tab-content">
+        <p class="no-data">Loading...</p>
+    </div>
+
+    <div id="tab-upcoming" class="tab-content">
+        <p class="no-data">Loading...</p>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/signalr/dist/browser/signalr.js"></script>
+    <script src="~/js/scripts.js"></script>
+}

@@ -1,0 +1,146 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #0f0f1a;
+            color: #eee;
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .ipl-navbar {
+            background: #1a1a2e;
+            border-bottom: 1px solid #2a2a4a;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ipl-navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+            .ipl-navbar-brand .ipl-logo {
+                width: 32px;
+                height: 32px;
+                background: linear-gradient(135deg, #e24b4a, #ff6b35);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 700;
+                font-size: 12px;
+                color: white;
+            }
+
+            .ipl-navbar-brand span {
+                font-size: 18px;
+                font-weight: 700;
+                color: white;
+            }
+
+                .ipl-navbar-brand span em {
+                    color: #ffd700;
+                    font-style: normal;
+                }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+            .nav-links a {
+                color: #aaa;
+                text-decoration: none;
+                font-size: 14px;
+                transition: color 0.2s;
+            }
+
+                .nav-links a:hover {
+                    color: white;
+                }
+
+        /* Main content */
+        .ipl-main {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 20px 16px 60px;
+        }
+
+        /* Footer */
+        .ipl-footer {
+            background: #1a1a2e;
+            border-top: 1px solid #2a2a4a;
+            padding: 16px 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #555;
+        }
+
+        /* Mobile */
+        @@media (max-width: 576px) {
+            .ipl-navbar
+
+        {
+            padding: 10px 16px;
+        }
+
+        .nav-links {
+            gap: 12px;
+        }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+        .ipl-main {
+            padding: 16px 12px 40px;
+        }
+
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="ipl-navbar">
+        <a class="ipl-navbar-brand" asp-controller="Home" asp-action="Index">
+            <div class="ipl-logo">IPL</div>
+            <span>IPL <em>2026</em></span>
+        </a>
+        <div class="nav-links">
+            <a asp-controller="Home" asp-action="Index">Dashboard</a>
+            <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </nav>
+
+    <div class="ipl-main">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="ipl-footer">
+        &copy; 2026 IPL Dashboard — Real-time scores powered by SignalR
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
